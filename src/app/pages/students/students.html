@@ -1,0 +1,224 @@
+<div class="students-page">
+
+  <div class="header">
+
+    <h1>
+      Gestion des Étudiants
+    </h1>
+
+  </div>
+
+  <div class="card form-card">
+
+    <h3>
+      Ajouter un étudiant
+    </h3>
+
+    <div class="form-grid">
+
+      <input
+        type="text"
+        placeholder="INE"
+        [(ngModel)]="ine">
+
+      <input
+        type="text"
+        placeholder="Prénom"
+        [(ngModel)]="firstname">
+
+      <input
+        type="text"
+        placeholder="Nom"
+        [(ngModel)]="lastname">
+
+      <input
+        type="date"
+        [(ngModel)]="birthDate">
+
+      <input
+        type="text"
+        placeholder="Formation"
+        [(ngModel)]="formation">
+
+      <input
+        type="text"
+        placeholder="Promotion"
+        [(ngModel)]="promo">
+
+      <input
+        type="text"
+        placeholder="Année début"
+        [(ngModel)]="startYear">
+
+      <input
+        type="text"
+        placeholder="Année sortie"
+        [(ngModel)]="endYear">
+
+      <input
+        type="text"
+        placeholder="Diplômes"
+        [(ngModel)]="diplomas">
+
+      <input
+        type="text"
+        placeholder="Autres formations"
+        [(ngModel)]="otherFormations">
+
+      <select
+        [(ngModel)]="gender">
+
+        <option value="">
+          Sexe
+        </option>
+
+        <option value="Homme">
+          Homme
+        </option>
+
+        <option value="Femme">
+          Femme
+        </option>
+
+      </select>
+
+      <input
+        type="text"
+        placeholder="Téléphone"
+        [(ngModel)]="phone">
+
+      <input
+        type="email"
+        placeholder="Email"
+        [(ngModel)]="email">
+
+      <button
+        (click)="addStudent()">
+
+        Ajouter
+
+      </button>
+
+      <button
+        (click)="exportExcel()">
+
+        Export Excel
+
+      </button>
+
+    </div>
+
+  </div>
+
+  <div class="card">
+
+    <div
+      style="margin-bottom:15px;">
+
+      <input
+        type="text"
+        placeholder="Rechercher un étudiant..."
+        [(ngModel)]="search">
+
+    </div>
+
+    <h3>
+      Liste des étudiants
+    </h3>
+
+    <table>
+
+      <thead>
+
+        <tr>
+
+          <th>ID</th>
+
+          <th>INE</th>
+
+          <th>Prénom</th>
+
+          <th>Nom</th>
+
+          <th>Formation</th>
+
+          <th>Promo</th>
+
+          <th>Sexe</th>
+
+          <th>Téléphone</th>
+
+          <th>Email</th>
+
+          <th>Action</th>
+
+        </tr>
+
+      </thead>
+
+      <tbody>
+
+        <tr
+          *ngFor="
+          let student
+          of filteredStudents">
+
+          <td>
+            {{ student.id }}
+          </td>
+
+          <td>
+            {{ student.ine }}
+          </td>
+
+          <td>
+            {{ student.firstname }}
+          </td>
+
+          <td>
+            {{ student.lastname }}
+          </td>
+
+          <td>
+            {{ student.formation }}
+          </td>
+
+          <td>
+            {{ student.promo }}
+          </td>
+
+          <td>
+            {{ student.gender }}
+          </td>
+
+          <td>
+            {{ student.phone }}
+          </td>
+
+          <td>
+            {{ student.email }}
+          </td>
+
+          <td>
+
+            <button
+              class="delete-btn"
+              (click)="deleteStudent(
+              student.id
+              )">
+
+              Supprimer
+
+            </button>
+
+          </td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>

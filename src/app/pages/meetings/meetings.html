@@ -1,0 +1,123 @@
+<div class="page">
+
+  <h1>
+    Gestion des Réunions
+  </h1>
+
+  <div class="card">
+
+    <input
+      type="text"
+      placeholder="Titre"
+      [(ngModel)]="titre">
+
+    <select
+      [(ngModel)]="typeReunion">
+
+      <option value="">
+        Type de réunion
+      </option>
+
+      <option value="Tutorat">
+        Suivi tutorat
+      </option>
+
+      <option value="Cours">
+        Préparation des cours
+      </option>
+
+      <option value="Evaluation">
+        Préparation des évaluations
+      </option>
+
+    </select>
+
+    <input
+      type="date"
+      [(ngModel)]="dateReunion">
+
+    <input
+      type="time"
+      [(ngModel)]="heureReunion">
+
+    <input
+      type="text"
+      placeholder="Lieu"
+      [(ngModel)]="lieu">
+
+    <textarea
+      rows="4"
+      placeholder="Description"
+      [(ngModel)]="description">
+    </textarea>
+
+    <button
+      (click)="addMeeting()">
+
+      Ajouter
+
+    </button>
+
+  </div>
+
+  <div class="card">
+
+    <table>
+
+      <thead>
+
+        <tr>
+
+          <th>ID</th>
+          <th>Titre</th>
+          <th>Type</th>
+          <th>Date</th>
+          <th>Heure</th>
+          <th>Lieu</th>
+          <th>Action</th>
+
+        </tr>
+
+      </thead>
+
+      <tbody>
+
+        <tr
+          *ngFor="
+          let meeting
+          of meetings">
+
+          <td>{{meeting.id}}</td>
+
+          <td>{{meeting.titre}}</td>
+
+          <td>{{meeting.typeReunion}}</td>
+
+          <td>{{meeting.dateReunion}}</td>
+
+          <td>{{meeting.heureReunion}}</td>
+
+          <td>{{meeting.lieu}}</td>
+
+          <td>
+
+            <button
+              (click)="deleteMeeting(
+              meeting.id
+              )">
+
+              Supprimer
+
+            </button>
+
+          </td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>

@@ -1,0 +1,200 @@
+<div class="page">
+
+  <h1>
+    Gestion des Stages et de l'Insertion
+  </h1>
+
+  <div class="card">
+
+    <input
+      type="text"
+      placeholder="Étudiant"
+      [(ngModel)]="studentName">
+
+    <input
+      type="text"
+      placeholder="Partenaire"
+      [(ngModel)]="partnerName">
+
+    <input
+      type="text"
+      placeholder="Tuteur"
+      [(ngModel)]="tutorName">
+
+    <input
+      type="text"
+      placeholder="Téléphone contact"
+      [(ngModel)]="contactPhone">
+
+    <input
+      type="email"
+      placeholder="Email contact"
+      [(ngModel)]="contactEmail">
+
+    <input
+      type="date"
+      [(ngModel)]="startDate">
+
+    <input
+      type="date"
+      [(ngModel)]="endDate">
+
+    <select
+      [(ngModel)]="status">
+
+      <option value="">
+        Statut
+      </option>
+
+      <option value="En cours">
+        En cours
+      </option>
+
+      <option value="Terminé">
+        Terminé
+      </option>
+
+      <option value="Suspendu">
+        Suspendu
+      </option>
+
+    </select>
+
+    <select
+      [(ngModel)]="insertionType">
+
+      <option value="">
+        Type d'insertion
+      </option>
+
+      <option value="Auto-emploi">
+        Auto-emploi
+      </option>
+
+      <option value="Emploi salarié">
+        Emploi salarié
+      </option>
+
+      <option value="Poursuite d'études">
+        Poursuite d'études
+      </option>
+
+    </select>
+
+    <input
+      type="text"
+      placeholder="Employeur"
+      [(ngModel)]="employerName">
+
+    <textarea
+      rows="4"
+      placeholder="Bilan de stage"
+      [(ngModel)]="internshipReport">
+    </textarea>
+
+    <button
+      (click)="addInternship()">
+
+      Ajouter
+
+    </button>
+
+  </div>
+
+  <div class="card">
+
+    <table>
+
+      <thead>
+
+        <tr>
+
+          <th>ID</th>
+
+          <th>Étudiant</th>
+
+          <th>Partenaire</th>
+
+          <th>Tuteur</th>
+
+          <th>Téléphone</th>
+
+          <th>Email</th>
+
+          <th>Insertion</th>
+
+          <th>Employeur</th>
+
+          <th>Statut</th>
+
+          <th>Action</th>
+
+        </tr>
+
+      </thead>
+
+      <tbody>
+
+        <tr
+          *ngFor="
+          let internship
+          of internships">
+
+          <td>
+            {{ internship.id }}
+          </td>
+
+          <td>
+            {{ internship.studentName }}
+          </td>
+
+          <td>
+            {{ internship.partnerName }}
+          </td>
+
+          <td>
+            {{ internship.tutorName }}
+          </td>
+
+          <td>
+            {{ internship.contactPhone }}
+          </td>
+
+          <td>
+            {{ internship.contactEmail }}
+          </td>
+
+          <td>
+            {{ internship.insertionType }}
+          </td>
+
+          <td>
+            {{ internship.employerName }}
+          </td>
+
+          <td>
+            {{ internship.status }}
+          </td>
+
+          <td>
+
+            <button
+              (click)="deleteInternship(
+              internship.id
+              )">
+
+              Supprimer
+
+            </button>
+
+          </td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>

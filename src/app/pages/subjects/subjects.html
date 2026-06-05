@@ -1,0 +1,79 @@
+<div class="page">
+
+  <h1>
+    Gestion des matières
+  </h1>
+
+  <div class="card">
+
+    <input
+      type="text"
+      placeholder="Code"
+      [(ngModel)]="code">
+
+    <input
+      type="text"
+      placeholder="Nom"
+      [(ngModel)]="name">
+
+    <input
+      type="number"
+      placeholder="Crédits"
+      [(ngModel)]="credits">
+
+    <button
+      (click)="addSubject()">
+      Ajouter
+    </button>
+
+  </div>
+
+  <div class="card">
+
+    <table>
+
+      <thead>
+
+      <tr>
+
+        <th>ID</th>
+        <th>Code</th>
+        <th>Matière</th>
+        <th>Crédits</th>
+        <th>Action</th>
+
+      </tr>
+
+      </thead>
+
+      <tbody>
+
+      <tr
+      *ngFor="
+      let subject
+      of subjects">
+
+        <td>{{subject.id}}</td>
+        <td>{{subject.code}}</td>
+        <td>{{subject.name}}</td>
+        <td>{{subject.credits}}</td>
+
+        <td>
+
+          <button
+          (click)="deleteSubject(
+          subject.id)">
+            Supprimer
+          </button>
+
+        </td>
+
+      </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>

@@ -1,0 +1,174 @@
+<div class="page">
+
+  <h1>
+    Gestion des Ressources Humaines
+  </h1>
+
+  <div class="card">
+
+    <input
+      type="text"
+      placeholder="Matricule"
+      [(ngModel)]="matricule">
+
+    <input
+      type="text"
+      placeholder="Prénom"
+      [(ngModel)]="firstname">
+
+    <input
+      type="text"
+      placeholder="Nom"
+      [(ngModel)]="lastname">
+
+    <input
+      type="email"
+      placeholder="Email"
+      [(ngModel)]="email">
+
+    <input
+      type="text"
+      placeholder="Téléphone"
+      [(ngModel)]="phone">
+
+    <input
+      type="text"
+      placeholder="Fonction"
+      [(ngModel)]="position">
+
+    <input
+      type="text"
+      placeholder="Département"
+      [(ngModel)]="department">
+
+    <input
+      type="date"
+      [(ngModel)]="hireDate">
+
+    <select
+      [(ngModel)]="personnelType">
+
+      <option value="">
+        Type de personnel
+      </option>
+
+      <option value="Personnel Administratif">
+        Personnel Administratif
+      </option>
+
+      <option value="Enseignant">
+        Enseignant
+      </option>
+
+      <option value="Tuteur">
+        Tuteur
+      </option>
+
+    </select>
+
+    <button
+      (click)="addEmployee()">
+
+      Ajouter
+
+    </button>
+
+  </div>
+
+  <div class="card">
+
+    <table>
+
+      <thead>
+
+        <tr>
+
+          <th>ID</th>
+
+          <th>Matricule</th>
+
+          <th>Prénom</th>
+
+          <th>Nom</th>
+
+          <th>Email</th>
+
+          <th>Téléphone</th>
+
+          <th>Fonction</th>
+
+          <th>Département</th>
+
+          <th>Type</th>
+
+          <th>Action</th>
+
+        </tr>
+
+      </thead>
+
+      <tbody>
+
+        <tr
+          *ngFor="
+          let employee
+          of employees">
+
+          <td>
+            {{ employee.id }}
+          </td>
+
+          <td>
+            {{ employee.matricule }}
+          </td>
+
+          <td>
+            {{ employee.firstname }}
+          </td>
+
+          <td>
+            {{ employee.lastname }}
+          </td>
+
+          <td>
+            {{ employee.email }}
+          </td>
+
+          <td>
+            {{ employee.phone }}
+          </td>
+
+          <td>
+            {{ employee.position }}
+          </td>
+
+          <td>
+            {{ employee.department }}
+          </td>
+
+          <td>
+            {{ employee.personnelType }}
+          </td>
+
+          <td>
+
+            <button
+              (click)="deleteEmployee(
+              employee.id
+              )">
+
+              Supprimer
+
+            </button>
+
+          </td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>

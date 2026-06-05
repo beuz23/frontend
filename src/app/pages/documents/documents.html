@@ -1,0 +1,181 @@
+<div class="page">
+
+  <h1>
+    Gestion Documentaire
+  </h1>
+
+  <div class="card">
+
+    <input
+      type="text"
+      placeholder="Titre"
+      [(ngModel)]="title">
+
+    <select
+      [(ngModel)]="type">
+
+      <option value="">
+        Type de document
+      </option>
+
+      <option value="Courrier Arrivé">
+        Courrier Arrivé
+      </option>
+
+      <option value="Courrier Départ">
+        Courrier Départ
+      </option>
+
+      <option value="Note de Service Interne">
+        Note de Service Interne
+      </option>
+
+      <option value="Note de Service Externe">
+        Note de Service Externe
+      </option>
+
+      <option value="Note Administrative">
+        Note Administrative
+      </option>
+
+      <option value="Circulaire">
+        Circulaire
+      </option>
+
+    </select>
+
+    <input
+      type="date"
+      [(ngModel)]="dateDocument">
+
+    <input
+      type="text"
+      placeholder="Expéditeur"
+      [(ngModel)]="sender">
+
+    <select
+      [(ngModel)]="confidentialityLevel">
+
+      <option value="">
+        Niveau de confidentialité
+      </option>
+
+      <option value="Public">
+        Public
+      </option>
+
+      <option value="Interne">
+        Interne
+      </option>
+
+      <option value="Confidentiel">
+        Confidentiel
+      </option>
+
+    </select>
+
+    <textarea
+      rows="5"
+      placeholder="Description"
+      [(ngModel)]="description">
+    </textarea>
+
+    <input
+      type="file"
+      accept=".pdf"
+      (change)="onFileSelected($event)">
+
+    <button
+      (click)="addDocument()">
+
+      Ajouter
+
+    </button>
+
+  </div>
+
+  <div class="card">
+
+    <table>
+
+      <thead>
+
+        <tr>
+
+          <th>ID</th>
+
+          <th>Titre</th>
+
+          <th>Type</th>
+
+          <th>Date</th>
+
+          <th>Expéditeur</th>
+
+          <th>Confidentialité</th>
+
+          <th>PDF</th>
+
+          <th>Action</th>
+
+        </tr>
+
+      </thead>
+
+      <tbody>
+
+        <tr
+          *ngFor="
+          let document
+          of documents">
+
+          <td>
+            {{ document.id }}
+          </td>
+
+          <td>
+            {{ document.title }}
+          </td>
+
+          <td>
+            {{ document.type }}
+          </td>
+
+          <td>
+            {{ document.dateDocument }}
+          </td>
+
+          <td>
+            {{ document.sender }}
+          </td>
+
+          <td>
+            {{ document.confidentialityLevel }}
+          </td>
+
+          <td>
+            {{ document.fileName }}
+          </td>
+
+          <td>
+
+            <button
+              (click)="deleteDocument(
+              document.id
+              )">
+
+              Supprimer
+
+            </button>
+
+          </td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>

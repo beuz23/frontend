@@ -1,0 +1,104 @@
+<div class="page">
+
+  <h1>
+    Gestion des emplois du temps
+  </h1>
+
+  <div class="card">
+
+    <input
+      type="text"
+      placeholder="Formation"
+      [(ngModel)]="formation">
+
+    <input
+      type="text"
+      placeholder="Matière"
+      [(ngModel)]="subject">
+
+    <input
+      type="text"
+      placeholder="Enseignant"
+      [(ngModel)]="teacher">
+
+    <input
+      type="date"
+      [(ngModel)]="dateCours">
+
+    <input
+      type="time"
+      [(ngModel)]="startTime">
+
+    <input
+      type="time"
+      [(ngModel)]="endTime">
+
+    <input
+      type="text"
+      placeholder="Salle"
+      [(ngModel)]="room">
+
+    <button
+      (click)="addSchedule()">
+      Ajouter
+    </button>
+
+  </div>
+
+  <div class="card">
+
+    <table>
+
+      <thead>
+
+        <tr>
+
+          <th>ID</th>
+          <th>Formation</th>
+          <th>Matière</th>
+          <th>Enseignant</th>
+          <th>Date</th>
+          <th>Début</th>
+          <th>Fin</th>
+          <th>Salle</th>
+          <th>Action</th>
+
+        </tr>
+
+      </thead>
+
+      <tbody>
+
+        <tr
+          *ngFor="
+          let schedule
+          of schedules">
+
+          <td>{{schedule.id}}</td>
+          <td>{{schedule.formation}}</td>
+          <td>{{schedule.subject}}</td>
+          <td>{{schedule.teacher}}</td>
+          <td>{{schedule.dateCours}}</td>
+          <td>{{schedule.startTime}}</td>
+          <td>{{schedule.endTime}}</td>
+          <td>{{schedule.room}}</td>
+
+          <td>
+
+            <button
+              (click)="deleteSchedule(
+              schedule.id)">
+              Supprimer
+            </button>
+
+          </td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>

@@ -1,0 +1,148 @@
+<div class="page">
+
+  <h1>
+    Gestion des Formateurs
+  </h1>
+
+  <div class="card">
+
+    <input
+      type="text"
+      placeholder="Prénom"
+      [(ngModel)]="firstname">
+
+    <input
+      type="text"
+      placeholder="Nom"
+      [(ngModel)]="lastname">
+
+    <input
+      type="email"
+      placeholder="Email"
+      [(ngModel)]="email">
+
+    <input
+      type="text"
+      placeholder="Téléphone"
+      [(ngModel)]="phone">
+
+    <input
+      type="text"
+      placeholder="Spécialité"
+      [(ngModel)]="specialite">
+
+    <select
+      [(ngModel)]="typeFormateur">
+
+      <option value="">
+        Type de formateur
+      </option>
+
+      <option value="Enseignant">
+        Enseignant
+      </option>
+
+      <option value="Enseignant associé">
+        Enseignant associé
+      </option>
+
+      <option value="Tuteur">
+        Tuteur
+      </option>
+
+    </select>
+
+    <button
+      (click)="addTeacher()">
+
+      Ajouter
+
+    </button>
+
+  </div>
+
+  <div class="card">
+
+    <table>
+
+      <thead>
+
+        <tr>
+
+          <th>ID</th>
+
+          <th>Prénom</th>
+
+          <th>Nom</th>
+
+          <th>Email</th>
+
+          <th>Téléphone</th>
+
+          <th>Spécialité</th>
+
+          <th>Type</th>
+
+          <th>Action</th>
+
+        </tr>
+
+      </thead>
+
+      <tbody>
+
+        <tr
+          *ngFor="
+          let teacher
+          of teachers">
+
+          <td>
+            {{ teacher.id }}
+          </td>
+
+          <td>
+            {{ teacher.firstname }}
+          </td>
+
+          <td>
+            {{ teacher.lastname }}
+          </td>
+
+          <td>
+            {{ teacher.email }}
+          </td>
+
+          <td>
+            {{ teacher.phone }}
+          </td>
+
+          <td>
+            {{ teacher.specialite }}
+          </td>
+
+          <td>
+            {{ teacher.typeFormateur }}
+          </td>
+
+          <td>
+
+            <button
+              (click)="deleteTeacher(
+              teacher.id
+              )">
+
+              Supprimer
+
+            </button>
+
+          </td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>

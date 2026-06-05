@@ -1,0 +1,328 @@
+<div class="layout">
+
+  <aside class="sidebar">
+
+    <h2>UNCHK</h2>
+
+    <ul>
+
+      <li routerLink="/dashboard">Dashboard</li>
+
+      <li routerLink="/students">Étudiants</li>
+
+      <li routerLink="/formations">Formations</li>
+
+      <li routerLink="/teachers">Enseignants</li>
+
+      <li routerLink="/subjects">Matières</li>
+
+      <li routerLink="/schedules">Emplois du temps</li>
+
+      <li routerLink="/grades">Notes</li>
+
+      <li routerLink="/communications">Communications</li>
+
+      <li routerLink="/documents">Documents</li>
+
+      <li routerLink="/employees">Ressources Humaines</li>
+
+      <li routerLink="/budgets">Gestion Budgétaire</li>
+
+      <li routerLink="/partners">Partenaires</li>
+
+      <li routerLink="/internships">Stages</li>
+
+      <li routerLink="/graduates">Insertion Professionnelle</li>
+
+      <li routerLink="/meetings">Réunions</li>
+
+      <li (click)="logout()">
+        Déconnexion
+      </li>
+
+    </ul>
+
+  </aside>
+
+  <main class="content">
+
+    <!-- BANNIERE -->
+
+    <div class="hero-banner">
+
+      <h1>
+        UNIVERSITÉ CHEIKH HAMIDOU KANE
+      </h1>
+
+      <p>
+        Savoir • Éthique • Développement
+      </p>
+
+    </div>
+
+    <!-- IMAGE -->
+
+    <div class="campus-image">
+
+      <img
+        src="/images/campus.jpg"
+        alt="Campus UCHK">
+
+    </div>
+
+    <!-- NAVBAR -->
+
+    <header class="navbar">
+
+      <div class="top-bar">
+
+        <h1>
+          Dashboard Administrateur
+        </h1>
+
+        <div
+          class="notification"
+          (click)="showNotifications = !showNotifications">
+
+          <span class="badge">
+
+            {{ notifications.length }}
+
+          </span>
+
+          🔔
+
+        </div>
+
+      </div>
+
+      <div
+        class="notification-panel"
+        *ngIf="showNotifications">
+
+        <div
+          *ngFor="
+          let notification
+          of notifications">
+
+          {{ notification }}
+
+        </div>
+
+      </div>
+
+    </header>
+
+    <!-- CARTES -->
+
+    <section class="cards">
+
+      <div class="card">
+
+        <h3>
+          Étudiants
+        </h3>
+
+        <p>
+          {{ students }}
+        </p>
+
+      </div>
+
+      <div class="card">
+
+        <h3>
+          Formations
+        </h3>
+
+        <p>
+          {{ formations }}
+        </p>
+
+      </div>
+
+      <div class="card">
+
+        <h3>
+          Enseignants
+        </h3>
+
+        <p>
+          {{ teachers }}
+        </p>
+
+      </div>
+
+      <div class="card">
+
+        <h3>
+          Stages
+        </h3>
+
+        <p>
+          {{ internships }}
+        </p>
+
+      </div>
+
+      <div class="card">
+
+        <h3>
+          Partenaires
+        </h3>
+
+        <p>
+          {{ partners }}
+        </p>
+
+      </div>
+
+      <div class="card">
+
+        <h3>
+          Diplômés
+        </h3>
+
+        <p>
+          {{ graduates }}
+        </p>
+
+      </div>
+
+    </section>
+
+    <!-- GRAPHIQUE -->
+
+    <section class="chart-section">
+
+      <div class="card chart-card">
+
+        <h2>
+          Statistiques Générales
+        </h2>
+
+        <div class="chart-container">
+
+          <canvas
+            id="statsChart">
+          </canvas>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- TOP ETUDIANTS -->
+
+    <section class="table-section">
+
+      <h2>
+        Top Étudiants
+      </h2>
+
+      <table>
+
+        <thead>
+
+          <tr>
+
+            <th>Position</th>
+            <th>Étudiant</th>
+            <th>Moyenne</th>
+
+          </tr>
+
+        </thead>
+
+        <tbody>
+
+          <tr
+            *ngFor="
+            let student of ranking;
+            let i = index">
+
+            <td>
+              {{ i + 1 }}
+            </td>
+
+            <td>
+              {{ student[0] }}
+            </td>
+
+            <td>
+              {{ student[1] | number:'1.2-2' }}
+            </td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </section>
+
+    <br>
+
+    <!-- APERCU -->
+
+    <section class="table-section">
+
+      <h2>
+        Aperçu du système
+      </h2>
+
+      <table>
+
+        <thead>
+
+          <tr>
+
+            <th>Module</th>
+            <th>Total</th>
+
+          </tr>
+
+        </thead>
+
+        <tbody>
+
+          <tr>
+            <td>Étudiants</td>
+            <td>{{ students }}</td>
+          </tr>
+
+          <tr>
+            <td>Formations</td>
+            <td>{{ formations }}</td>
+          </tr>
+
+          <tr>
+            <td>Enseignants</td>
+            <td>{{ teachers }}</td>
+          </tr>
+
+          <tr>
+            <td>Stages</td>
+            <td>{{ internships }}</td>
+          </tr>
+
+          <tr>
+            <td>Partenaires</td>
+            <td>{{ partners }}</td>
+          </tr>
+
+          <tr>
+            <td>Diplômés</td>
+            <td>{{ graduates }}</td>
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </section>
+
+  </main>
+
+</div>

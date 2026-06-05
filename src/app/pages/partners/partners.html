@@ -1,0 +1,166 @@
+<div class="page">
+
+  <h1>
+    Gestion des Partenaires
+  </h1>
+
+  <div class="card">
+
+    <input
+      type="text"
+      placeholder="Nom du partenaire"
+      [(ngModel)]="name">
+
+    <input
+      type="text"
+      placeholder="Secteur d'activité"
+      [(ngModel)]="sector">
+
+    <select
+      [(ngModel)]="partnerType">
+
+      <option value="">
+        Type de partenaire
+      </option>
+
+      <option value="Entreprise">
+        Entreprise
+      </option>
+
+      <option value="Administration">
+        Administration
+      </option>
+
+      <option value="ONG">
+        ONG
+      </option>
+
+      <option value="Université">
+        Université
+      </option>
+
+      <option value="Association">
+        Association
+      </option>
+
+      <option value="Organisation Internationale">
+        Organisation Internationale
+      </option>
+
+    </select>
+
+    <input
+      type="text"
+      placeholder="Personne de contact"
+      [(ngModel)]="contactPerson">
+
+    <input
+      type="email"
+      placeholder="Email"
+      [(ngModel)]="email">
+
+    <input
+      type="text"
+      placeholder="Téléphone"
+      [(ngModel)]="phone">
+
+    <input
+      type="date"
+      [(ngModel)]="agreementDate">
+
+    <select
+      [(ngModel)]="partnershipStatus">
+
+      <option value="">
+        Statut du partenariat
+      </option>
+
+      <option value="Actif">
+        Actif
+      </option>
+
+      <option value="En cours de renouvellement">
+        En cours de renouvellement
+      </option>
+
+      <option value="Suspendu">
+        Suspendu
+      </option>
+
+      <option value="Expiré">
+        Expiré
+      </option>
+
+    </select>
+
+    <button
+      (click)="addPartner()">
+      Ajouter
+    </button>
+
+  </div>
+
+  <div class="card">
+
+    <table>
+
+      <thead>
+
+        <tr>
+
+          <th>ID</th>
+          <th>Nom</th>
+          <th>Secteur</th>
+          <th>Type</th>
+          <th>Contact</th>
+          <th>Email</th>
+          <th>Téléphone</th>
+          <th>Date Convention</th>
+          <th>Statut</th>
+          <th>Action</th>
+
+        </tr>
+
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let partner of partners">
+
+          <td>{{ partner.id }}</td>
+
+          <td>{{ partner.name }}</td>
+
+          <td>{{ partner.sector }}</td>
+
+          <td>{{ partner.partnerType }}</td>
+
+          <td>{{ partner.contactPerson }}</td>
+
+          <td>{{ partner.email }}</td>
+
+          <td>{{ partner.phone }}</td>
+
+          <td>{{ partner.agreementDate }}</td>
+
+          <td>{{ partner.partnershipStatus }}</td>
+
+          <td>
+
+            <button
+              (click)="deletePartner(
+              partner.id)">
+              Supprimer
+            </button>
+
+          </td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>

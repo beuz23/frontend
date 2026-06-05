@@ -1,0 +1,154 @@
+<div class="page">
+
+  <h1>
+    Insertion Professionnelle
+  </h1>
+
+  <div class="card">
+
+    <input
+      type="text"
+      placeholder="Nom du diplômé"
+      [(ngModel)]="studentName">
+
+    <input
+      type="text"
+      placeholder="Année de sortie"
+      [(ngModel)]="graduationYear">
+
+    <select
+      [(ngModel)]="employmentType">
+
+      <option value="">
+        Type d'insertion
+      </option>
+
+      <option value="Emploi salarié">
+        Emploi salarié
+      </option>
+
+      <option value="Auto-emploi">
+        Auto-emploi
+      </option>
+
+      <option value="Poursuite d'études">
+        Poursuite d'études
+      </option>
+
+      <option value="Recherche d'emploi">
+        Recherche d'emploi
+      </option>
+
+    </select>
+
+    <input
+      type="text"
+      placeholder="Entreprise"
+      [(ngModel)]="companyName">
+
+    <input
+      type="text"
+      placeholder="Poste occupé"
+      [(ngModel)]="position">
+
+    <input
+      type="text"
+      placeholder="Secteur d'activité"
+      [(ngModel)]="sector">
+
+    <input
+      type="date"
+      [(ngModel)]="employmentDate">
+
+    <select
+      [(ngModel)]="status">
+
+      <option value="">
+        Statut
+      </option>
+
+      <option value="Inséré">
+        Inséré
+      </option>
+
+      <option value="Entrepreneur">
+        Entrepreneur
+      </option>
+
+      <option value="En recherche">
+        En recherche
+      </option>
+
+    </select>
+
+    <button
+      (click)="addGraduate()">
+      Ajouter
+    </button>
+
+  </div>
+
+  <div class="card">
+
+    <table>
+
+      <thead>
+
+        <tr>
+
+          <th>ID</th>
+          <th>Diplômé</th>
+          <th>Année</th>
+          <th>Type</th>
+          <th>Entreprise</th>
+          <th>Poste</th>
+          <th>Secteur</th>
+          <th>Date</th>
+          <th>Statut</th>
+          <th>Action</th>
+
+        </tr>
+
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let graduate of graduates">
+
+          <td>{{ graduate.id }}</td>
+
+          <td>{{ graduate.studentName }}</td>
+
+          <td>{{ graduate.graduationYear }}</td>
+
+          <td>{{ graduate.employmentType }}</td>
+
+          <td>{{ graduate.companyName }}</td>
+
+          <td>{{ graduate.position }}</td>
+
+          <td>{{ graduate.sector }}</td>
+
+          <td>{{ graduate.employmentDate }}</td>
+
+          <td>{{ graduate.status }}</td>
+
+          <td>
+
+            <button
+              (click)="deleteGraduate(
+              graduate.id)">
+              Supprimer
+            </button>
+
+          </td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>

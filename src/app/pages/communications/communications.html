@@ -1,0 +1,181 @@
+<div class="page">
+
+  <h1>
+    Gestion des Comptes Rendus
+  </h1>
+
+  <div class="card">
+
+    <input
+      type="text"
+      placeholder="Titre"
+      [(ngModel)]="title">
+
+    <select
+      [(ngModel)]="type">
+
+      <option value="">
+        Type de compte rendu
+      </option>
+
+      <option value="Réunion">
+        Réunion
+      </option>
+
+      <option value="Rencontre">
+        Rencontre
+      </option>
+
+      <option value="Séminaire">
+        Séminaire
+      </option>
+
+      <option value="Webinaire">
+        Webinaire
+      </option>
+
+      <option value="Conseil d'Université">
+        Conseil d'Université
+      </option>
+
+    </select>
+
+    <input
+      type="date"
+      [(ngModel)]="dateEvent">
+
+    <input
+      type="text"
+      placeholder="Auteur"
+      [(ngModel)]="author">
+
+    <select
+      [(ngModel)]="roleAccess">
+
+      <option value="">
+        Rôle autorisé
+      </option>
+
+      <option value="ADMIN">
+        ADMIN
+      </option>
+
+      <option value="ENSEIGNANT">
+        ENSEIGNANT
+      </option>
+
+      <option value="RH">
+        RH
+      </option>
+
+      <option value="ETUDIANT">
+        ETUDIANT
+      </option>
+
+    </select>
+
+    <input
+      type="text"
+      placeholder="Chemin du document PDF"
+      [(ngModel)]="documentPath">
+
+    <textarea
+      rows="5"
+      placeholder="Description"
+      [(ngModel)]="description">
+    </textarea>
+
+    <button
+      (click)="addCommunication()">
+
+      Ajouter
+
+    </button>
+
+  </div>
+
+  <div class="card">
+
+    <table>
+
+      <thead>
+
+        <tr>
+
+          <th>ID</th>
+
+          <th>Titre</th>
+
+          <th>Type</th>
+
+          <th>Date</th>
+
+          <th>Auteur</th>
+
+          <th>Rôle</th>
+
+          <th>Document</th>
+
+          <th>Action</th>
+
+        </tr>
+
+      </thead>
+
+      <tbody>
+
+        <tr
+          *ngFor="
+          let communication
+          of communications">
+
+          <td>
+            {{ communication.id }}
+          </td>
+
+          <td>
+            {{ communication.title }}
+          </td>
+
+          <td>
+            {{ communication.type }}
+          </td>
+
+          <td>
+            {{ communication.dateEvent }}
+          </td>
+
+          <td>
+            {{ communication.author }}
+          </td>
+
+          <td>
+            {{ communication.roleAccess }}
+          </td>
+
+          <td>
+            {{ communication.documentPath }}
+          </td>
+
+          <td>
+
+            <button
+              (click)="deleteCommunication(
+              communication.id
+              )">
+
+              Supprimer
+
+            </button>
+
+          </td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>

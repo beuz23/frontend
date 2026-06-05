@@ -1,0 +1,88 @@
+<div class="page">
+
+  <h1>
+    Gestion des notes
+  </h1>
+
+  <div class="card">
+
+    <input
+      type="text"
+      placeholder="Étudiant"
+      [(ngModel)]="studentName">
+
+    <input
+      type="text"
+      placeholder="Matière"
+      [(ngModel)]="subjectName">
+
+    <input
+      type="number"
+      placeholder="Note"
+      [(ngModel)]="grade">
+
+    <button
+      (click)="addGrade()">
+      Ajouter
+    </button>
+
+  </div>
+
+  <div class="card">
+
+    <table>
+
+      <thead>
+
+        <tr>
+
+          <th>ID</th>
+          <th>Étudiant</th>
+          <th>Matière</th>
+          <th>Note</th>
+          <th>Action</th>
+
+        </tr>
+
+      </thead>
+
+      <tbody>
+
+        <tr
+          *ngFor="
+          let grade
+          of grades">
+
+          <td>{{grade.id}}</td>
+
+          <td>
+            {{grade.studentName}}
+          </td>
+
+          <td>
+            {{grade.subjectName}}
+          </td>
+
+          <td>
+            {{grade.grade}}
+          </td>
+
+          <td>
+
+            <button
+              (click)="deleteGrade(
+              grade.id)">
+              Supprimer
+            </button>
+
+          </td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>

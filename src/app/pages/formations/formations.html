@@ -1,0 +1,199 @@
+<div class="formations-page">
+
+  <h1>
+    Gestion des Formations
+  </h1>
+
+  <div class="form-card">
+
+    <input
+      type="text"
+      placeholder="Nom de la formation"
+      [(ngModel)]="nom">
+
+    <input
+      type="text"
+      placeholder="Description"
+      [(ngModel)]="description">
+
+    <input
+      type="date"
+      [(ngModel)]="dateDebut">
+
+    <input
+      type="date"
+      [(ngModel)]="dateFin">
+
+    <select
+      [(ngModel)]="typeFormation">
+
+      <option value="">
+        Type de formation
+      </option>
+
+      <option value="Diplomante">
+        Diplômante
+      </option>
+
+      <option value="Certifiante">
+        Certifiante
+      </option>
+
+      <option value="Professionnelle">
+        Professionnelle
+      </option>
+
+    </select>
+
+    <select
+      [(ngModel)]="niveau">
+
+      <option value="">
+        Niveau
+      </option>
+
+      <option value="Licence">
+        Licence
+      </option>
+
+      <option value="Master">
+        Master
+      </option>
+
+      <option value="Doctorat">
+        Doctorat
+      </option>
+
+      <option value="Certification">
+        Certification
+      </option>
+
+    </select>
+
+    <input
+      type="number"
+      placeholder="Montant financement"
+      [(ngModel)]="montantFinancement">
+
+    <input
+      type="text"
+      placeholder="Type financement"
+      [(ngModel)]="typeFinancement">
+
+    <input
+      type="number"
+      placeholder="Nombre hommes"
+      [(ngModel)]="nombreHommes">
+
+    <input
+      type="number"
+      placeholder="Nombre femmes"
+      [(ngModel)]="nombreFemmes">
+
+    <button
+      (click)="addFormation()">
+
+      Ajouter
+
+    </button>
+
+  </div>
+
+  <div class="table-card">
+
+    <table>
+
+      <thead>
+
+        <tr>
+
+          <th>ID</th>
+
+          <th>Nom</th>
+
+          <th>Niveau</th>
+
+          <th>Type</th>
+
+          <th>Date Début</th>
+
+          <th>Date Fin</th>
+
+          <th>Financement</th>
+
+          <th>Hommes</th>
+
+          <th>Femmes</th>
+
+          <th>Action</th>
+
+        </tr>
+
+      </thead>
+
+      <tbody>
+
+        <tr
+          *ngFor="
+          let formation
+          of formations">
+
+          <td>
+            {{ formation.id }}
+          </td>
+
+          <td>
+            {{ formation.nom }}
+          </td>
+
+          <td>
+            {{ formation.niveau }}
+          </td>
+
+          <td>
+            {{ formation.typeFormation }}
+          </td>
+
+          <td>
+            {{ formation.dateDebut }}
+          </td>
+
+          <td>
+            {{ formation.dateFin }}
+          </td>
+
+          <td>
+            {{ formation.montantFinancement }}
+          </td>
+
+          <td>
+            {{ formation.nombreHommes }}
+          </td>
+
+          <td>
+            {{ formation.nombreFemmes }}
+          </td>
+
+          <td>
+
+            <button
+              class="delete-btn"
+              (click)="deleteFormation(
+              formation.id
+              )">
+
+              Supprimer
+
+            </button>
+
+          </td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>

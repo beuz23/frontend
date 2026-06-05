@@ -1,0 +1,154 @@
+<div class="page">
+
+  <h1>
+    Gestion Budgétaire
+  </h1>
+
+  <div class="card">
+
+    <input
+      type="text"
+      placeholder="Titre"
+      [(ngModel)]="title">
+
+    <input
+      type="text"
+      placeholder="Catégorie"
+      [(ngModel)]="category">
+
+    <select
+      [(ngModel)]="budgetType">
+
+      <option value="">
+        Type de budget
+      </option>
+
+      <option value="Projet de Budget">
+        Projet de Budget
+      </option>
+
+      <option value="Note d'Orientation">
+        Note d'Orientation
+      </option>
+
+      <option value="Budget Réalisé">
+        Budget Réalisé
+      </option>
+
+    </select>
+
+    <input
+      type="number"
+      placeholder="Montant"
+      [(ngModel)]="amount">
+
+    <input
+      type="text"
+      placeholder="Année"
+      [(ngModel)]="yearBudget">
+
+    <input
+      type="text"
+      placeholder="Responsable"
+      [(ngModel)]="responsiblePerson">
+
+    <textarea
+      rows="5"
+      placeholder="Description"
+      [(ngModel)]="description">
+    </textarea>
+
+    <button
+      (click)="addBudget()">
+
+      Ajouter
+
+    </button>
+
+  </div>
+
+  <div class="card">
+
+    <table>
+
+      <thead>
+
+        <tr>
+
+          <th>ID</th>
+
+          <th>Titre</th>
+
+          <th>Catégorie</th>
+
+          <th>Type Budget</th>
+
+          <th>Montant</th>
+
+          <th>Année</th>
+
+          <th>Responsable</th>
+
+          <th>Action</th>
+
+        </tr>
+
+      </thead>
+
+      <tbody>
+
+        <tr
+          *ngFor="
+          let budget
+          of budgets">
+
+          <td>
+            {{ budget.id }}
+          </td>
+
+          <td>
+            {{ budget.title }}
+          </td>
+
+          <td>
+            {{ budget.category }}
+          </td>
+
+          <td>
+            {{ budget.budgetType }}
+          </td>
+
+          <td>
+            {{ budget.amount }}
+          </td>
+
+          <td>
+            {{ budget.yearBudget }}
+          </td>
+
+          <td>
+            {{ budget.responsiblePerson }}
+          </td>
+
+          <td>
+
+            <button
+              (click)="deleteBudget(
+              budget.id
+              )">
+
+              Supprimer
+
+            </button>
+
+          </td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>
